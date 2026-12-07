@@ -1,0 +1,8 @@
+.DS_Store
+Thumbs.db
+~$*.docx
+~$*.pptx
+*.tmp
+__pycache__/
+*.py[cod]
+.pytest_cache/

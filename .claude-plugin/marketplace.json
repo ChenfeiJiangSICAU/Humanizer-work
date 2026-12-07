@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace-manifest.json",
+  "name": "humanizer-work",
+  "owner": {
+    "name": "Chenfei Jiang"
+  },
+  "description": "Install Humanizer Work as a plugin.",
+  "plugins": [
+    {
+      "name": "humanizer-work",
+      "source": "./",
+      "description": "面向简体中文工作文档的去 AI 味改写与正式黑白排版技能，覆盖实验报告、工作汇报与 PPT 文案结构。",
+      "license": "MIT",
+      "keywords": ["writing", "editing", "humanize", "work-documents", "chinese", "reports", "ppt"]
+    }
+  ]
+}

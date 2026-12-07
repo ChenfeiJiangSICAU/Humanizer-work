@@ -1,0 +1,4 @@
+interface:
+  display_name: "Humanizer Work"
+  short_description: "去除中文工作文档 AI 味并套用正式黑白排版规范"
+  default_prompt: "Use $humanizer-work to rewrite this Chinese work document naturally without inventing facts, applying the matching formal black-and-white format or PPT copy structure."
