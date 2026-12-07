@@ -7,11 +7,17 @@
 本仓库遵循开放 Skill 规范（`SKILL.md` + `references/` + `examples/`），兼容 Antigravity、Claude Code、Codex 及支持 Skills CLI 的 Agent：
 
 - **Antigravity（项目内 / 全局）**：将本仓库整体复制或软链到工作区的 `.agents/skills/humanizer-work/`，或全局目录 `~/.gemini/config/skills/humanizer-work/`（或 `~/.agents/skills/humanizer-work/`）。
-- **Skills CLI**：
+- **Skills CLI（推荐）**：
   ```bash
-  npx skills add . --global
+  npx skills add ChenfeiJiangSICAU/Humanizer-work --global
   ```
-- **Claude Code**：通过本地插件目录加载，或只使用根目录 `SKILL.md` 与 `references/`。
+  如从本地克隆目录安装，可在仓库根目录执行 `npx skills add . --global`。
+- **Claude Code**：
+  ```text
+  /plugin marketplace add ChenfeiJiangSICAU/Humanizer-work
+  /plugin install humanizer-work@humanizer-work
+  ```
+  也可直接通过本地插件目录加载，或只使用根目录 `SKILL.md` 与 `references/`。
 - **手动安装**：将本仓库中的 `SKILL.md`、`references/` 和 `examples/` 复制到目标 Agent 的 skills 目录中，保留相对路径不变。
 
 ## 调用方式

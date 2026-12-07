@@ -2,7 +2,8 @@
   "$schema": "https://json.schemastore.org/claude-code-marketplace-manifest.json",
   "name": "humanizer-work",
   "owner": {
-    "name": "Chenfei Jiang"
+    "name": "Chenfei Jiang",
+    "url": "https://github.com/ChenfeiJiangSICAU"
   },
   "description": "Install Humanizer Work as a plugin.",
   "plugins": [

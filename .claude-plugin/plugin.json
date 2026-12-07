@@ -4,8 +4,11 @@
   "description": "面向简体中文工作文档的去 AI 味改写与正式黑白排版技能，覆盖实验报告、工作汇报与 PPT 文案结构。",
   "version": "1.0.0",
   "author": {
-    "name": "Chenfei Jiang"
+    "name": "Chenfei Jiang",
+    "url": "https://github.com/ChenfeiJiangSICAU"
   },
+  "homepage": "https://github.com/ChenfeiJiangSICAU/Humanizer-work",
+  "repository": "https://github.com/ChenfeiJiangSICAU/Humanizer-work",
   "license": "MIT",
   "keywords": ["writing", "editing", "humanize", "work-documents", "chinese", "reports", "ppt"],
   "skills": ["./"]
