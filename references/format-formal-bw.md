@@ -1,17 +1,17 @@
-# 正式书面工作文档排版规范（高考极简纯黑白风）
+# 正式书面工作文档排版规范（极简纯黑白风）
 
 本规范是 `humanizer-work` 的**唯一正式书面工作文档排版标准**，覆盖两类书面工作文档：
 - **工作汇报等一般正式书面文档**（工作汇报、周报/月报/季报/年终总结、项目复盘、调研报告、立项申请、请示、正式会议纪要）
 - **实验报告与评测类文档**（实验报告、算法与系统评测、基准测试、消融实验、离线实验记录）
 
 对应可复用模板与基准成品：
-- 宏包与示范源码：[../templates/work_report_gaokao.sty](../templates/work_report_gaokao.sty)、[../templates/lab_report_gaokao.sty](../templates/lab_report_gaokao.sty)、[../templates/build_docs.py](../templates/build_docs.py)
-- 基准样例（工作汇报）：[../examples/work-report-gaokao-bw.pdf](../examples/work-report-gaokao-bw.pdf) / [../examples/work-report-gaokao-bw.docx](../examples/work-report-gaokao-bw.docx)
-- 基准样例（实验报告）：[../examples/lab-report-gaokao-bw.pdf](../examples/lab-report-gaokao-bw.pdf) / [../examples/lab-report-gaokao-bw.docx](../examples/lab-report-gaokao-bw.docx)
+- 宏包与示范源码：[../templates/work_report_bw.sty](../templates/work_report_bw.sty)、[../templates/lab_report_bw.sty](../templates/lab_report_bw.sty)、[../templates/build_docs.py](../templates/build_docs.py)
+- 基准样例（工作汇报）：[../examples/work-report-formal-bw.pdf](../examples/work-report-formal-bw.pdf) / [../examples/work-report-formal-bw.docx](../examples/work-report-formal-bw.docx)
+- 基准样例（实验报告）：[../examples/lab-report-formal-bw.pdf](../examples/lab-report-formal-bw.pdf) / [../examples/lab-report-formal-bw.docx](../examples/lab-report-formal-bw.docx)
 
 ---
 
-## 1. 共通核心视觉规范（高考极简纯黑白 DNA）
+## 1. 共通核心视觉规范（极简纯黑白正式风）
 
 ### 1.1 绝对纯黑白零装饰原则
 - **仅允许纯黑与纯白**：全篇正文、标题、表线、公式、图表及页脚只使用 `#000000` 与 `#FFFFFF`。
@@ -22,7 +22,7 @@
 
 | 项目 | 统一规格 | 说明 |
 | :--- | :--- | :--- |
-| 纸张尺寸 | A4（`210 mm × 297 mm`） | 与标准高考试卷同幅面 |
+| 纸张尺寸 | A4（`210 mm × 297 mm`） | 标准 A4 正式打印幅面 |
 | 四边距 | 上 `2.2 cm`、下 `2.2 cm`、左 `2.2 cm`、右 `2.2 cm` | 版心宽度 `16.6 cm`（Word 为 `9411 DXA`） |
 | 中文字体 | 正文宋体（`SimSun`）；标题与标签黑体（`SimHei`） | 带圈序号映射至中文字体（`U+2460–U+2473`） |
 | 西文与数字 | `Times New Roman` | Word 中每个 Run 显式写全 `ascii/hAnsi/eastAsia/cs` |
@@ -41,7 +41,7 @@
    - 强制防孤行（LaTeX 用 `\needspace{4\baselineskip}\nopagebreak[4]`，Word 设 `keep_with_next = True`）。
 3. **子项与方头括号锚点**：
    - 子项：`1.`、`2.`、…… 首行缩进 `2` 字符、序号加粗；
-   - 归因、排查与结论拆解沿用高考参考答案锚点样式：使用黑体方头括号 `【现象】`、`【根因】`、`【措施】`、`【最优窗口判定】`、`【长窗口回落原因】`、`【实验局限】`、`【落地建议】`，不加粗冗余正文。
+   - 归因、排查与结论拆解采用紧凑的方头括号锚点样式：使用黑体方头括号 `【现象】`、`【根因】`、`【措施】`、`【最优窗口判定】`、`【长窗口回落原因】`、`【实验局限】`、`【落地建议】`，不加粗冗余正文。
 
 ---
 
@@ -49,7 +49,7 @@
 
 | 维度 | 工作汇报等一般正式文档 | 实验报告与评测类文档 |
 | :--- | :--- | :--- |
-| 复用宏包 | [../templates/work_report_gaokao.sty](../templates/work_report_gaokao.sty) | [../templates/lab_report_gaokao.sty](../templates/lab_report_gaokao.sty) |
+| 复用宏包 | [../templates/work_report_bw.sty](../templates/work_report_bw.sty) | [../templates/lab_report_bw.sty](../templates/lab_report_bw.sty) |
 | 开篇引导块 | 顶格黑体 `核心结论：` 接 `2–4` 句纯黑宋体总结 | 顶格黑体 `实验说明：` 配 `1. 2. 3.` 编号列明环境、数据集、核心结论 |
 | 表格样式 | **极简纯白全框细实线表**：所有内外框线 `0.5 pt` 纯黑（`sz="4"`），纯白底，表头黑体居中，数值右对齐 | **标准学术纯白三线表**：顶底线 `1.2–1.5 pt`、表头底线 `0.6–0.75 pt`，零竖线零数据行线零灰底；表题居上居中 |
 | 重点行强调 | 整行字体加粗，不填底色 | 最优/推荐配置整行字体加粗，不填底色 |

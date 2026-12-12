@@ -6,10 +6,10 @@
 
 - `SKILL.md`：唯一核心 Skill 文件，包含可移植 YAML frontmatter、工作流程与 20 条去 AI 味模式，总行数**不得超过 400 行**。
 - `references/`：按需加载的详细排版与结构规范：
-  - `format-gaokao-bw.md`：唯一书面正式工作文档排版规范（高考极简纯黑白风，覆盖工作汇报与实验报告，含 XeLaTeX 与 Word 双格式要求）。
+  - `format-formal-bw.md`：唯一书面正式工作文档排版规范（极简纯黑白正式风，覆盖工作汇报与实验报告，含 XeLaTeX 与 Word 双格式要求）。
   - `ppt-copy-and-structure.md`：PPT 类（仅约束去 AI 味文案与页面信息结构，不限定视觉配色）。
-- `templates/`：可复用的高考极简纯黑白宏包（`work_report_gaokao.sty`、`lab_report_gaokao.sty`）、示范源码（`sample_*.tex`）与可移植双格式构建质检脚本 `build_docs.py`。
-- `examples/`：经确认的双格式基准成品（`work-report-gaokao-bw.{pdf,docx}`、`lab-report-gaokao-bw.{pdf,docx}`）。
+- `templates/`：可复用的极简纯黑白正式风宏包（`work_report_bw.sty`、`lab_report_bw.sty`）、示范源码（`sample_*.tex`）与可移植双格式构建质检脚本 `build_docs.py`。
+- `examples/`：经确认的双格式基准成品（`work-report-formal-bw.{pdf,docx}`、`lab-report-formal-bw.{pdf,docx}`）。
 - `README.md`：中文使用说明、路由对照、模式总表与版本记录。
 - `.claude-plugin/plugin.json` & `.claude-plugin/marketplace.json`：插件清单，保持 `skills` 指向 `["./"]`。
 - `agents/openai.yaml`：OpenAI/Codex 兼容元信息。

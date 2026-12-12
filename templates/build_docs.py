@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""可移植构建与质检脚本：生成高考极简纯黑白风格的工作汇报与实验报告（PDF + Word）。"""
+"""可移植构建与质检脚本：生成极简纯黑白风格的工作汇报与实验报告（PDF + Word）。"""
 
 from __future__ import annotations
 
@@ -182,7 +182,7 @@ def add_field_run(
         para._p.append(elem)
 
 
-def create_gaokao_doc(footer_label: str) -> Document:
+def create_formal_bw_doc(footer_label: str) -> Document:
     """初始化 A4、四边 2.2cm、宋体/Times New Roman、纯净页脚的文档骨架。"""
     doc = Document()
     sec = doc.sections[0]
@@ -621,7 +621,7 @@ def clean_docx_zip_dirs(docx_path: Path) -> None:
 
 
 def generate_work_report_docx(out_docx: Path) -> None:
-    doc = create_gaokao_doc("工作汇报")
+    doc = create_formal_bw_doc("工作汇报")
     add_header_block(
         doc,
         "基础平台部    专项汇报（TECH-RPT-2026-Q3-014）",
@@ -875,7 +875,7 @@ def generate_work_report_docx(out_docx: Path) -> None:
 
 
 def generate_lab_report_docx(out_docx: Path, chart_png: Path) -> None:
-    doc = create_gaokao_doc("实验报告")
+    doc = create_formal_bw_doc("实验报告")
     add_header_block(
         doc,
         "基础架构与检索组    离线评测报告（EXP-2026-1008）",
@@ -1169,7 +1169,7 @@ def verify_docx(docx_path: Path, temp_dir: Path, required_pages: int = 2) -> Non
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="生成并校验高考极简纯黑白工作汇报与实验报告成品")
+    parser = argparse.ArgumentParser(description="生成并校验极简纯黑白工作汇报与实验报告成品")
     parser.add_argument(
         "--out",
         default=str(REPO_ROOT / "examples"),
@@ -1179,16 +1179,16 @@ def main() -> int:
     out_dir = Path(args.out).resolve()
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    with tempfile.TemporaryDirectory(prefix="gaokao_bw_") as tmp:
+    with tempfile.TemporaryDirectory(prefix="formal_bw_") as tmp:
         tmp_dir = Path(tmp)
-        compile_latex_pdf("sample_work_report.tex", out_dir / "work-report-gaokao-bw.pdf")
-        compile_latex_pdf("sample_lab_report.tex", out_dir / "lab-report-gaokao-bw.pdf")
+        compile_latex_pdf("sample_work_report.tex", out_dir / "work-report-formal-bw.pdf")
+        compile_latex_pdf("sample_lab_report.tex", out_dir / "lab-report-formal-bw.pdf")
 
         chart_png = tmp_dir / "lab_chart_bw.png"
         build_lab_chart_png(chart_png)
 
-        work_docx = out_dir / "work-report-gaokao-bw.docx"
-        lab_docx = out_dir / "lab-report-gaokao-bw.docx"
+        work_docx = out_dir / "work-report-formal-bw.docx"
+        lab_docx = out_dir / "lab-report-formal-bw.docx"
         generate_work_report_docx(work_docx)
         generate_lab_report_docx(lab_docx, chart_png)
 

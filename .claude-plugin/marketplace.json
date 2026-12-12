@@ -10,7 +10,7 @@
     {
       "name": "humanizer-work",
       "source": "./",
-      "description": "面向简体中文工作文档的去 AI 味改写与正式排版技能，统一采用高考极简纯黑白正式排版（支持 PDF 与 Word）及 PPT 文案结构规范。",
+      "description": "面向简体中文工作文档的去 AI 味改写与正式排版技能，统一采用极简纯黑白正式排版（支持 PDF 与 Word）及 PPT 文案结构规范。",
       "license": "MIT",
       "keywords": ["writing", "editing", "humanize", "work-documents", "chinese", "reports", "ppt"]
     }

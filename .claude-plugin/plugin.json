@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "humanizer-work",
-  "description": "面向简体中文工作文档的去 AI 味改写与正式排版技能，统一采用高考极简纯黑白正式排版（支持 PDF 与 Word）及 PPT 文案结构规范。",
+  "description": "面向简体中文工作文档的去 AI 味改写与正式排版技能，统一采用极简纯黑白正式排版（支持 PDF 与 Word）及 PPT 文案结构规范。",
   "version": "2.0.0",
   "author": {
     "name": "Chenfei Jiang",

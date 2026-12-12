@@ -39,8 +39,8 @@
 
 | 文档类型 | 适用范围举例 | 执行规范与模板 | 基准样例（PDF / Word） |
 | :--- | :--- | :--- | :--- |
-| **工作汇报等正式书面文档** | 工作汇报、周/月/季/年报、项目复盘、调研立项、正式纪要 | [高考极简纯黑白正式规范](./references/format-gaokao-bw.md)（[work_report_gaokao.sty](./templates/work_report_gaokao.sty)） | [PDF](./examples/work-report-gaokao-bw.pdf) / [Word](./examples/work-report-gaokao-bw.docx) |
-| **实验报告与评测类文档** | 实验报告、算法/系统评测、基准测试、消融实验、离线记录 | [高考极简纯黑白正式规范](./references/format-gaokao-bw.md)（[lab_report_gaokao.sty](./templates/lab_report_gaokao.sty)） | [PDF](./examples/lab-report-gaokao-bw.pdf) / [Word](./examples/lab-report-gaokao-bw.docx) |
+| **工作汇报等正式书面文档** | 工作汇报、周/月/季/年报、项目复盘、调研立项、正式纪要 | [极简纯黑白正式规范](./references/format-formal-bw.md)（[work_report_bw.sty](./templates/work_report_bw.sty)） | [PDF](./examples/work-report-formal-bw.pdf) / [Word](./examples/work-report-formal-bw.docx) |
+| **实验报告与评测类文档** | 实验报告、算法/系统评测、基准测试、消融实验、离线记录 | [极简纯黑白正式规范](./references/format-formal-bw.md)（[lab_report_bw.sty](./templates/lab_report_bw.sty)） | [PDF](./examples/lab-report-formal-bw.pdf) / [Word](./examples/lab-report-formal-bw.docx) |
 | **PPT 类** | 进度汇报、方案评审、实验答辩 PPT | [仅规范去 AI 味文案与页面信息结构](./references/ppt-copy-and-structure.md)（不限配色与版式） | — |
 
 ### 复现编译基准成品
@@ -111,7 +111,7 @@ python templates/build_docs.py
 >
 > 虽然仍面临冷启动抖动等局部挑战，但团队已沉淀出一套体系化治理经验。未来可期，让我们携手为双十一保驾护航！💡
 
-**改写后（人味化 + 高考极简纯黑白规范正文风格）：**
+**改写后（人味化 + 极简纯黑白规范正文风格）：**
 > **一、阶段核心进展与性能实测**
 >
 > 9 月 12 日至 10 月 10 日，检索组对线上商品图检索集群完成了向量量化与索引分片重构。在 10 月 9 日晚高峰 4 小时双倍回放压测中，P99 延迟由 184 ms 降至 76 ms（下降 58.7%），单卡 A10 吞吐由 210 QPS 升至 345 QPS，显存峰值占用由 19.8 GB 降至 16.2 GB（下降 18.2%）。
@@ -120,7 +120,7 @@ python templates/build_docs.py
 
 ## 版本历史
 
-- **2.0.0** - 统一书面工作文档排版为高考极简纯黑白正式风格（移除旧 GB/T 9704 与旧学术模板），新增可复用 XeLaTeX 宏包（`templates/*.sty`）、可移植 PDF/Word 一键构建质检脚本 `templates/build_docs.py` 与 4 份双格式基准样例；PPT 继续仅规范文案与页面信息结构。
+- **2.0.0** - 统一书面工作文档排版为极简纯黑白正式风格（移除旧 GB/T 9704 与旧学术模板），新增可复用 XeLaTeX 宏包（`templates/*.sty`）、可移植 PDF/Word 一键构建质检脚本 `templates/build_docs.py` 与 4 份双格式基准样例；PPT 继续仅规范文案与页面信息结构。
 - **1.0.0** - 发布 `humanizer-work` 初始版本，建立 20 条简体中文工作文档去 AI 味模式，配套早期实验报告、工作汇报与 PPT 文案结构规范。
 
 ## 许可证

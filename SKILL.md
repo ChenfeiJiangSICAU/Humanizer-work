@@ -3,7 +3,7 @@ name: humanizer-work
 description: |
   面向简体中文工作文档的去 AI 味改写与正式排版技能。适用于工作汇报、阶段总结、实验报告、
   技术复盘、调研立项与 PPT 文案；消除虚空对比、大厂黑话、强行排比、空洞拔高和对话残留，
-  在零编造事实的前提下恢复平实准确的人写质感，并按文档类型统一套用高考极简纯黑白正式排版规范
+  在零编造事实的前提下恢复平实准确的人写质感，并按文档类型统一套用极简纯黑白正式排版规范
   （支持 PDF 与 Word 双格式输出）或 PPT 文案结构规范。
 license: MIT
 metadata:
@@ -27,9 +27,9 @@ metadata:
 
 ### 第一步：判定文档类型并加载对应规范
 先确认待处理文档属于哪一类（若用户同时给出多种材料，逐类套用），再读取对应的参考规范：
-- **正式书面工作文档**（工作汇报、阶段总结、实验报告、算法/系统评测、基准测试、项目复盘、调研立项、正式纪要等）→ 读取 [references/format-gaokao-bw.md](./references/format-gaokao-bw.md)（统一采用高考极简纯黑白正式风，支持 XeLaTeX PDF 与 Word 双格式输出）。
-  - 工作汇报等一般书面文档：复用 [templates/work_report_gaokao.sty](./templates/work_report_gaokao.sty)，基准样例见 [examples/work-report-gaokao-bw.pdf](./examples/work-report-gaokao-bw.pdf) 与 [examples/work-report-gaokao-bw.docx](./examples/work-report-gaokao-bw.docx)。
-  - 实验报告与评测类文档：复用 [templates/lab_report_gaokao.sty](./templates/lab_report_gaokao.sty)，基准样例见 [examples/lab-report-gaokao-bw.pdf](./examples/lab-report-gaokao-bw.pdf) 与 [examples/lab-report-gaokao-bw.docx](./examples/lab-report-gaokao-bw.docx)。
+- **正式书面工作文档**（工作汇报、阶段总结、实验报告、算法/系统评测、基准测试、项目复盘、调研立项、正式纪要等）→ 读取 [references/format-formal-bw.md](./references/format-formal-bw.md)（统一采用极简纯黑白正式风，支持 XeLaTeX PDF 与 Word 双格式输出）。
+  - 工作汇报等一般书面文档：复用 [templates/work_report_bw.sty](./templates/work_report_bw.sty)，基准样例见 [examples/work-report-formal-bw.pdf](./examples/work-report-formal-bw.pdf) 与 [examples/work-report-formal-bw.docx](./examples/work-report-formal-bw.docx)。
+  - 实验报告与评测类文档：复用 [templates/lab_report_bw.sty](./templates/lab_report_bw.sty)，基准样例见 [examples/lab-report-formal-bw.pdf](./examples/lab-report-formal-bw.pdf) 与 [examples/lab-report-formal-bw.docx](./examples/lab-report-formal-bw.docx)。
 - **PPT 类**（汇报/答辩/评审/宣讲 PPT）→ 读取 [references/ppt-copy-and-structure.md](./references/ppt-copy-and-structure.md)。**仅规范去 AI 味文案与页面信息结构，不限定配色、字体或视觉美化模板。**
 
 ### 第二步：通读标注 AI 痕迹

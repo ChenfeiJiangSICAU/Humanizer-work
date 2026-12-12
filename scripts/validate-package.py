@@ -120,14 +120,14 @@ def main() -> None:
     # 7. SKILL.md 内引用的相对文件路径全部存在且非空，且已清除旧风格残留
     rel_links = set(re.findall(r"\]\(\./([^)]+)\)", skill))
     required_refs = {
-        "references/format-gaokao-bw.md",
+        "references/format-formal-bw.md",
         "references/ppt-copy-and-structure.md",
-        "templates/work_report_gaokao.sty",
-        "templates/lab_report_gaokao.sty",
-        "examples/work-report-gaokao-bw.pdf",
-        "examples/work-report-gaokao-bw.docx",
-        "examples/lab-report-gaokao-bw.pdf",
-        "examples/lab-report-gaokao-bw.docx",
+        "templates/work_report_bw.sty",
+        "templates/lab_report_bw.sty",
+        "examples/work-report-formal-bw.pdf",
+        "examples/work-report-formal-bw.docx",
+        "examples/lab-report-formal-bw.pdf",
+        "examples/lab-report-formal-bw.docx",
     }
     missing_refs = required_refs - rel_links
     if missing_refs:
@@ -141,13 +141,34 @@ def main() -> None:
     deprecated_paths = (
         "references/format-academic-lab.md",
         "references/format-official-gbt9704.md",
+        "references/format-gaokao-bw.md",
+        "templates/work_report_gaokao.sty",
+        "templates/lab_report_gaokao.sty",
         "examples/style-academic-lab.pdf",
         "examples/style-official-gbt9704.pdf",
+        "examples/work-report-gaokao-bw.pdf",
+        "examples/work-report-gaokao-bw.docx",
+        "examples/lab-report-gaokao-bw.pdf",
+        "examples/lab-report-gaokao-bw.docx",
         "gaokao-style-review",
     )
     for old_rel in deprecated_paths:
         if (ROOT / old_rel).exists():
             raise SystemExit(f"检测到应已移除的旧模板或临时目录: {old_rel}")
+
+    # 8. 防回潮检查：所有文件路径与文本内容（排除校验脚本自身）不得出现 gaokao / 高考
+    self_path = Path(__file__).resolve()
+    text_exts = {".md", ".py", ".sty", ".tex", ".json", ".yaml", ".yml", ".txt"}
+    for path in ROOT.rglob("*"):
+        if ".git" in path.parts:
+            continue
+        rel_str = path.relative_to(ROOT).as_posix()
+        if re.search(r"gaokao|高考", rel_str, re.IGNORECASE):
+            raise SystemExit(f"检测到禁止的旧风格路径命名: {rel_str}")
+        if path.is_file() and path.resolve() != self_path and path.suffix.lower() in text_exts:
+            content = read_text(path)
+            if re.search(r"gaokao|高考", content, re.IGNORECASE):
+                raise SystemExit(f"文件 {rel_str} 仍包含旧风格命名关键字")
 
     print(
         f"humanizer-work v{skill_ver} 校验通过"
