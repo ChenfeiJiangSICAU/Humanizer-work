@@ -3,11 +3,11 @@ name: humanizer-work
 description: |
   面向简体中文工作文档的去 AI 味改写与正式排版技能。适用于工作汇报、阶段总结、实验报告、
   技术复盘、调研立项与 PPT 文案；消除虚空对比、大厂黑话、强行排比、空洞拔高和对话残留，
-  在零编造事实的前提下恢复平实准确的人写质感，并按文档类型分别套用学术三线表黑白规范（实验报告）、
-  国标公文黑白规范（其他书面文档）或 PPT 文案结构规范。
+  在零编造事实的前提下恢复平实准确的人写质感，并按文档类型统一套用高考极简纯黑白正式排版规范
+  （支持 PDF 与 Word 双格式输出）或 PPT 文案结构规范。
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "2.0.0"
 ---
 
 # Humanizer Work：中文工作文档去 AI 味与正式黑白排版
@@ -27,8 +27,9 @@ metadata:
 
 ### 第一步：判定文档类型并加载对应规范
 先确认待处理文档属于哪一类（若用户同时给出多种材料，逐类套用），再读取对应的参考规范：
-- **实验报告类**（实验报告、算法/系统评测、基准测试、消融实验、离线实验记录）→ 读取 [references/format-academic-lab.md](./references/format-academic-lab.md)，版式对齐基准样例 [examples/style-academic-lab.pdf](./examples/style-academic-lab.pdf)（经典学术科研风 · LaTeX 三线表，纯黑白配色）。
-- **其他正式书面工作文档**（工作汇报、周报/月报/季报/年终总结、项目复盘、调研报告、立项申请、请示、正式会议纪要等）→ 读取 [references/format-official-gbt9704.md](./references/format-official-gbt9704.md)，版式对齐基准样例 [examples/style-official-gbt9704.pdf](./examples/style-official-gbt9704.pdf)（国标公文黑白风 · GB/T 9704—2012 纯黑白无红头版）。
+- **正式书面工作文档**（工作汇报、阶段总结、实验报告、算法/系统评测、基准测试、项目复盘、调研立项、正式纪要等）→ 读取 [references/format-gaokao-bw.md](./references/format-gaokao-bw.md)（统一采用高考极简纯黑白正式风，支持 XeLaTeX PDF 与 Word 双格式输出）。
+  - 工作汇报等一般书面文档：复用 [templates/work_report_gaokao.sty](./templates/work_report_gaokao.sty)，基准样例见 [examples/work-report-gaokao-bw.pdf](./examples/work-report-gaokao-bw.pdf) 与 [examples/work-report-gaokao-bw.docx](./examples/work-report-gaokao-bw.docx)。
+  - 实验报告与评测类文档：复用 [templates/lab_report_gaokao.sty](./templates/lab_report_gaokao.sty)，基准样例见 [examples/lab-report-gaokao-bw.pdf](./examples/lab-report-gaokao-bw.pdf) 与 [examples/lab-report-gaokao-bw.docx](./examples/lab-report-gaokao-bw.docx)。
 - **PPT 类**（汇报/答辩/评审/宣讲 PPT）→ 读取 [references/ppt-copy-and-structure.md](./references/ppt-copy-and-structure.md)。**仅规范去 AI 味文案与页面信息结构，不限定配色、字体或视觉美化模板。**
 
 ### 第二步：通读标注 AI 痕迹
@@ -38,7 +39,7 @@ metadata:
 围绕每段要传达的真实信息直接下笔，不要逐词打补丁。长短句交替，保留有信息量的细节、约束和异常说明，合并废话。改写后对照原文逐一核对：数字、单位、百分比、时间节点、实验条件、责任人、排名和限制前提不能漏掉，也不能凭空多出因果。
 
 ### 第四步：套用格式定稿与复查
-按第一步选定的规范排版（书面文档重点核查纯黑白灰度、层级编号、表格规范、西文数字字体与图题表题位置；PPT 重点核查结论型页标题、单页展示字数和口播分离）。最后专门复查五类最易残留的痕迹：虚空对比、汇报黑话、强行三段式、无意义加粗标签、空洞收尾。
+按第一步选定的规范排版（书面文档重点核查纯黑白零灰底、A4 2.2 cm 四边距、五号宋体与 Times New Roman 混排、居中三行抬头、方头括号锚点及对应细线全框表/三线表与居中页脚；PPT 重点核查结论型页标题、单页展示字数和口播分离）。最后专门复查五类最易残留的痕迹：虚空对比、汇报黑话、强行三段式、无意义加粗标签、空洞收尾。
 
 ### 语体与输出模式
 - **语体优先贴合样稿**：用户若提供历史工作文档样稿，先匹配其句长、称谓、段落习惯与标点。无样稿时，实验报告保持客观平实、可复现；工作汇报结论前置、数据与遗留问题并陈、明确需要拍板或协调的事项；PPT 突出扫读效率与口播自然。

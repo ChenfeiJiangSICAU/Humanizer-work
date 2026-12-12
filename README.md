@@ -37,11 +37,17 @@
 
 ## 文档类型与格式路由
 
-| 文档类型 | 适用范围举例 | 执行规范 | 基准样例 |
+| 文档类型 | 适用范围举例 | 执行规范与模板 | 基准样例（PDF / Word） |
 | :--- | :--- | :--- | :--- |
-| **实验报告类** | 实验报告、算法/系统评测、基准测试、消融实验、离线记录 | [经典学术科研风 · LaTeX 三线表（纯黑白）](./references/format-academic-lab.md) | [style-academic-lab.pdf](./examples/style-academic-lab.pdf) |
-| **其他正式书面工作文档** | 工作汇报、周/月/季/年报、项目复盘、调研立项、正式纪要 | [国标公文黑白风 · GB/T 9704（纯黑白无红头）](./references/format-official-gbt9704.md) | [style-official-gbt9704.pdf](./examples/style-official-gbt9704.pdf) |
+| **工作汇报等正式书面文档** | 工作汇报、周/月/季/年报、项目复盘、调研立项、正式纪要 | [高考极简纯黑白正式规范](./references/format-gaokao-bw.md)（[work_report_gaokao.sty](./templates/work_report_gaokao.sty)） | [PDF](./examples/work-report-gaokao-bw.pdf) / [Word](./examples/work-report-gaokao-bw.docx) |
+| **实验报告与评测类文档** | 实验报告、算法/系统评测、基准测试、消融实验、离线记录 | [高考极简纯黑白正式规范](./references/format-gaokao-bw.md)（[lab_report_gaokao.sty](./templates/lab_report_gaokao.sty)） | [PDF](./examples/lab-report-gaokao-bw.pdf) / [Word](./examples/lab-report-gaokao-bw.docx) |
 | **PPT 类** | 进度汇报、方案评审、实验答辩 PPT | [仅规范去 AI 味文案与页面信息结构](./references/ppt-copy-and-structure.md)（不限配色与版式） | — |
+
+### 复现编译基准成品
+仓库内置一键构建与质检脚本 [build_docs.py](./templates/build_docs.py)，可双遍编译 XeLaTeX PDF、生成 Word（`.docx`）并验证零告警与 100% 纯黑白像素：
+```bash
+python templates/build_docs.py
+```
 
 ## 20 条中文工作文档去 AI 味模式
 
@@ -105,16 +111,17 @@
 >
 > 虽然仍面临冷启动抖动等局部挑战，但团队已沉淀出一套体系化治理经验。未来可期，让我们携手为双十一保驾护航！💡
 
-**改写后（人味化 + 国标公文黑白规范正文风格）：**
+**改写后（人味化 + 高考极简纯黑白规范正文风格）：**
 > **一、阶段核心进展与性能实测**
 >
 > 9 月 12 日至 10 月 10 日，检索组对线上商品图检索集群完成了向量量化与索引分片重构。在 10 月 9 日晚高峰 4 小时双倍回放压测中，P99 延迟由 184 ms 降至 76 ms（下降 58.7%），单卡 A10 吞吐由 210 QPS 升至 345 QPS，显存峰值占用由 19.8 GB 降至 16.2 GB（下降 18.2%）。
 >
-> 当前仍有两个未彻底解决的问题：一是服务冷启动前 3 分钟加载倒排表页缓存存在抖动（P99 最高 240 ms），已先补充 2,000 条高频 query 预热脚本兜底；二是长尾纯文本说明书截图因 SQ8 截断导致召回下降 1.4%，短期在网关对文字占比 > 65% 的图片走 OCR 辅检。本周五（10 月 18 日）前需运维协调下发 2 台灰度节点，完成 48 小时观察后在 10 月 28 日全量切换。
+> 【遗留问题 1】服务冷启动前 3 分钟加载倒排表页缓存存在抖动（P99 最高 240 ms），已先补充 2,000 条高频 query 预热脚本兜底；【遗留问题 2】长尾纯文本说明书截图因 SQ8 截断导致召回下降 1.4%，短期在网关对文字占比 > 65% 的图片走 OCR 辅检。本周五（10 月 18 日）前需运维协调下发 2 台灰度节点，完成 48 小时观察后在 10 月 28 日全量切换。
 
 ## 版本历史
 
-- **1.0.0** - 发布 `humanizer-work` 初始版本，建立 20 条简体中文工作文档去 AI 味模式，配套实验报告（经典学术科研风 · LaTeX 三线表黑白版）、其他书面文档（GB/T 9704 纯黑白无红头版）与 PPT 文案结构三份参考规范及基准样例 PDF。
+- **2.0.0** - 统一书面工作文档排版为高考极简纯黑白正式风格（移除旧 GB/T 9704 与旧学术模板），新增可复用 XeLaTeX 宏包（`templates/*.sty`）、可移植 PDF/Word 一键构建质检脚本 `templates/build_docs.py` 与 4 份双格式基准样例；PPT 继续仅规范文案与页面信息结构。
+- **1.0.0** - 发布 `humanizer-work` 初始版本，建立 20 条简体中文工作文档去 AI 味模式，配套早期实验报告、工作汇报与 PPT 文案结构规范。
 
 ## 许可证
 

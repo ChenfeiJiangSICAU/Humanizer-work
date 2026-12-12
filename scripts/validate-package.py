@@ -117,23 +117,37 @@ def main() -> None:
     if line_count > 400:
         raise SystemExit(f"SKILL.md 总行数不得超过 400 行，当前为 {line_count} 行")
 
-    # 7. SKILL.md 内引用的相对文件路径全部存在且非空
+    # 7. SKILL.md 内引用的相对文件路径全部存在且非空，且已清除旧风格残留
     rel_links = set(re.findall(r"\]\(\./([^)]+)\)", skill))
     required_refs = {
-        "references/format-academic-lab.md",
-        "references/format-official-gbt9704.md",
+        "references/format-gaokao-bw.md",
         "references/ppt-copy-and-structure.md",
-        "examples/style-academic-lab.pdf",
-        "examples/style-official-gbt9704.pdf",
+        "templates/work_report_gaokao.sty",
+        "templates/lab_report_gaokao.sty",
+        "examples/work-report-gaokao-bw.pdf",
+        "examples/work-report-gaokao-bw.docx",
+        "examples/lab-report-gaokao-bw.pdf",
+        "examples/lab-report-gaokao-bw.docx",
     }
     missing_refs = required_refs - rel_links
     if missing_refs:
-        raise SystemExit(f"SKILL.md 缺少对必要参考文件/样例的引用: {sorted(missing_refs)}")
+        raise SystemExit(f"SKILL.md 缺少对必要参考文件/模板/样例的引用: {sorted(missing_refs)}")
 
     for rel in sorted(rel_links):
         target = ROOT / rel
         if not target.is_file() or target.stat().st_size == 0:
             raise SystemExit(f"SKILL.md 引用的相对文件不存在或为空: {rel}")
+
+    deprecated_paths = (
+        "references/format-academic-lab.md",
+        "references/format-official-gbt9704.md",
+        "examples/style-academic-lab.pdf",
+        "examples/style-official-gbt9704.pdf",
+        "gaokao-style-review",
+    )
+    for old_rel in deprecated_paths:
+        if (ROOT / old_rel).exists():
+            raise SystemExit(f"检测到应已移除的旧模板或临时目录: {old_rel}")
 
     print(
         f"humanizer-work v{skill_ver} 校验通过"

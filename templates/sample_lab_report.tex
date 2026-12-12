@@ -1,0 +1,112 @@
+% 高考极简纯黑白正式实验报告示范源码
+\documentclass[zihao=5, a4paper, fontset=windows, punct=quanjiao]{ctexart}
+\usepackage{lab_report_gaokao}
+
+\begin{document}
+
+\LabHeader{基础架构与检索组 \quad 离线评测报告（EXP-2026-1008）}{中文长文档分块长度实验报告}{本报告共~\pageref{LastPage}~页，实验人：林哲，2026~年~10~月~12~日。}
+
+\noindent{\heiti\bfseries 实验说明：}
+\begin{enumerate}[label=\arabic*., leftmargin=2.2em, itemsep=1pt, topsep=2pt, parsep=0pt]
+  \item \textbf{软硬件环境：}Python~3.11、Faiss~1.8.0（IndexFlatIP）、BGE-M3~稠密向量（$1024$~维）、单卡~NVIDIA A10（24GB~显存）。
+  \item \textbf{评测数据集：}抽取内部~$1,240$~篇中文技术文档（制度规范~$420$~篇、接口文档~$480$~篇、故障复盘~$340$~篇），人工标注~$1,860$~组``问题—唯一答案段落''评测对。
+  \item \textbf{核心结论：}在固定~$15\%$~切片重叠率条件下，$512\text{ token}$~在召回率、首位排序与检索耗时之间取得最优折中（$\mathrm{Recall}@5=88.9\%$，$\mathrm{MRR}@10=0.752$，平均耗时~$18.6\text{ ms}$）。
+\end{enumerate}
+
+\LabSection{一、实验目的与待验证假设}{现有知识库检索系统统一按 $512\text{ token}$ 切分文本，需实测长短窗口对跨段落召回的实际影响。}
+
+线上运维手册与设计规范的平均篇幅超过~$6,400$~字，包含大量连续配置片段与参数说明。近期用户反馈部分接口参数问题无法在首位命中完整说明，怀疑固定~$512\text{ token}$~切分截断了跨段落语义。本实验在同一评测集上对比~$256$、$512$、$768$~与~$1024\text{ token}$~四种切片窗口（统一保留~$15\%$~相邻重叠窗口），重点检验两项假设：一是放大窗口至~$768$~或~$1024\text{ token}$~能否持续提高~Top-5~召回率；二是过长切片是否会稀释单段向量表征并拉低首位排序精度。
+
+\LabSection{二、实验设计与评价指标}{除切片长度外，向量模型、索引类型与检索并发条件全部保持一致。}
+
+\LabItem{1}样本筛选与标注口径。从线上知识库按业务模块分层抽样~$1,240$~篇已归档中文文档，剔除纯扫描件及跨两页以上的超长合并单元格表格，由~$3$~名研发工程师交叉标注~$1,860$~个真实工单问题及其唯一对应的完整答案段落（每段平均长度约~$380$~字）。
+
+\LabItem{2}固定实验变量。四组实验均采用~BGE-M3~单路稠密向量检索，不开启~BM25~稀疏分支、重排模型（Reranker）及查询改写，检索索引使用~Faiss IndexFlatIP~精确内积匹配（Top-$K=10$），单并发顺序执行测量耗时，排除批量并发队列排队干扰。
+
+\LabItem{3}核心评价指标。当答案段落与召回文本块的字符交并比（IoU）大于或等于~$0.65$~时判定为命中。定义~Top-$5$~召回率~$\mathrm{Recall}@5$~与前~$10$~名平均倒数排名~$\mathrm{MRR}@10$~如下：
+\begin{equation}
+  \mathrm{Recall}@5 = \frac{1}{N}\sum_{i=1}^{N}\mathbb{I}\left(\mathrm{rank}_i \le 5\right),
+\end{equation}
+\begin{equation}
+  \mathrm{MRR}@10 = \frac{1}{N}\sum_{i=1}^{N}\frac{\mathbb{I}\left(\mathrm{rank}_i \le 10\right)}{\mathrm{rank}_i},
+\end{equation}
+其中~$N=1,860$~为评测问题总数，$\mathrm{rank}_i$~表示第~$i$~个问题首个命中的切片名次，$\mathbb{I}(\cdot)$~为示性函数。
+
+\newpage
+
+\LabSection{三、实验结果与趋势对比}{表~1~与图~1~汇总了四组切片窗口下的召回率、排序质量、平均耗时与索引总分块数。}
+
+\TableCaption{表~1\quad 四种分块窗口长度（重叠率 $15\%$）在内部评测集上的检索表现}
+\begin{center}
+  \begin{tabular}{lrrrr}
+    \toprule
+    \textbf{分块窗口（步长）} & \textbf{Recall@5} & \textbf{MRR@10} & \textbf{平均耗时} & \textbf{索引总分块数} \\
+    \midrule
+    $256\text{ token}$（步长~$218$） & $81.4\%$ & $0.684$ & $14.2\text{ ms}$ & $41,860$ \\
+    $\mathbf{512\text{ token}}$（\textbf{步长~435}） & $\mathbf{88.9\%}$ & $\mathbf{0.752}$ & $\mathbf{18.6\text{ ms}}$ & $\mathbf{21,410}$ \\
+    $768\text{ token}$（步长~$653$） & $89.3\%$ & $0.731$ & $24.8\text{ ms}$ & $14,520$ \\
+    $1024\text{ token}$（步长~$870$） & $86.1\%$ & $0.695$ & $33.5\text{ ms}$ & $10,980$ \\
+    \bottomrule
+  \end{tabular}
+\end{center}
+
+\begin{center}
+  \begin{tikzpicture}[x=1cm, y=1cm]
+    % 坐标系边界：x in [0, 12.6], y in [0, 4.6] 对应 65% 到 95%
+    % 水平网格虚线（纯黑白浅灰）
+    \foreach \val/\yy in {65/0.3, 75/1.6, 85/2.9, 95/4.2} {
+      \draw[dashed, line width=0.4pt, black!35] (1.3, \yy) -- (11.6, \yy);
+      \node[left, font=\small] at (1.2, \yy) {$\val\%$};
+    }
+    % 坐标轴（纯黑带实心箭头，对齐高考参考答案 TikZ 风格）
+    \draw[-{Stealth[length=5pt]}, line width=0.8pt, black] (1.3, 0.3) -- (12.1, 0.3) node[right, font=\small] {窗口};
+    \draw[-{Stealth[length=5pt]}, line width=0.8pt, black] (1.3, 0.3) -- (1.3, 4.6) node[above, font=\small] {指标值};
+
+    % X 轴刻度与耗时标注：256(3.0), 512(5.6), 768(8.2), 1024(10.8)
+    \foreach \xx/\tok/\lat in {3.0/256/14.2\text{ ms}, 5.6/512/18.6\text{ ms}, 8.2/768/24.8\text{ ms}, 10.8/1024/33.5\text{ ms}} {
+      \draw[line width=0.8pt] (\xx, 0.3) -- (\xx, 0.42);
+      \node[below, font=\small] at (\xx, 0.25) {$\tok\text{ tok}$};
+      \node[below, font=\footnotesize] at (\xx, -0.15) {（$\lat$）};
+    }
+
+    % y 映射公式：y = 0.3 + (val - 65) / 30 * 3.9
+    % Recall@5: 81.4->2.432, 88.9->3.407, 89.3->3.459, 86.1->3.043
+    % MRR*100:  68.4->0.742, 75.2->1.626, 73.1->1.353, 69.5->0.885
+    \draw[line width=1.4pt, black] (3.0, 2.432) -- (5.6, 3.407) -- (8.2, 3.459) -- (10.8, 3.043);
+    \draw[dashed, line width=1.1pt, black] (3.0, 0.742) -- (5.6, 1.626) -- (8.2, 1.353) -- (10.8, 0.885);
+
+    % 实心圆点与标签（Recall@5）
+    \fill[black] (3.0, 2.432) circle (2.6pt) node[above, yshift=3pt, font=\footnotesize] {$81.4\%$};
+    \fill[black] (5.6, 3.407) circle (2.8pt) node[above, yshift=3pt, font=\footnotesize] {$\mathbf{88.9\%}$};
+    \fill[black] (8.2, 3.459) circle (2.6pt) node[above, yshift=3pt, font=\footnotesize] {$89.3\%$};
+    \fill[black] (10.8, 3.043) circle (2.6pt) node[above, yshift=3pt, font=\footnotesize] {$86.1\%$};
+
+    % 白底黑框空心方形与标签（MRR@10 x 100）
+    \foreach \xx/\yy/\lbl in {3.0/0.742/68.4, 5.6/1.626/75.2, 8.2/1.353/73.1, 10.8/0.885/69.5} {
+      \filldraw[fill=white, draw=black, line width=1.0pt] (\xx-0.09, \yy-0.09) rectangle (\xx+0.09, \yy+0.09);
+      \node[above, yshift=3pt, font=\footnotesize] at (\xx, \yy) {$\lbl$};
+    }
+
+    % 右上角极简纯黑白图例
+    \draw[line width=0.5pt, black] (7.9, 4.0) rectangle (11.6, 4.62);
+    \draw[line width=1.4pt, black] (8.1, 4.42) -- (8.7, 4.42);
+    \fill[black] (8.4, 4.42) circle (2.4pt);
+    \node[right, font=\footnotesize] at (8.75, 4.42) {$\mathrm{Recall}@5$（\%）};
+    \draw[dashed, line width=1.1pt, black] (8.1, 4.18) -- (8.7, 4.18);
+    \filldraw[fill=white, draw=black, line width=0.9pt] (8.32, 4.10) rectangle (8.48, 4.26);
+    \node[right, font=\footnotesize] at (8.75, 4.18) {$\mathrm{MRR}@10\times 100$};
+  \end{tikzpicture}
+\end{center}
+\FigureCaption{图~1\quad 不同分块窗口下的 $\mathrm{Recall}@5$（实线）与 $\mathrm{MRR}@10\times 100$（虚线）变化趋势}
+
+\LabSection{四、误差归因、局限与落地建议}{依据上述数据与抽样人工复核结果，得出四点分析结论。}
+
+\LabTag{最优窗口判定}由表~1~可见，将切片长度从~$256\text{ token}$~增至~$512\text{ token}$~后，$\mathrm{Recall}@5$~提高~$7.5$~个百分点，$\mathrm{MRR}@10$~升至全组最高的~$0.752$，同时索引总块数几乎减半，单次检索耗时仅增加~$4.4\text{ ms}$。相比之下，$768\text{ token}$~的~$\mathrm{Recall}@5$~仅微增~$0.4$~个百分点，$\mathrm{MRR}@10$~却下降~$0.021$，平均耗时反而攀升~$33.3\%$（从~$18.6\text{ ms}$~增至~$24.8\text{ ms}$），整体收益不足以抵消延时与排序成本。
+
+\LabTag{长窗口回落原因}人工抽查~$1024\text{ token}$~组未命中样本发现，单个长块中常常同时混入~$2$~至~$3$~个主题不相关的子章节。单向量池化后语义重心被无关段落拉偏，余弦相似度下降，导致原本可直接排在首位的答案段落跌出前五，两个指标同步回落。
+
+\LabTag{实验局限}本次测试集已事先剔除跨两页以上的超长合并单元格表格，且未叠加交叉编码器重排模块。对于大型参数表跨页断裂问题，单纯拉长~token~窗口仍会丢失上下文表头，不能靠改大切片解决。
+
+\LabTag{落地建议}生产环境维持默认~$512\text{ token}$（$15\%$~重叠）切分方案不变，无需盲目调大窗口；下周针对含大表格的制度规范文档单独立项，测试``表格独立解析并附带上一级章节标题''的预处理规则。
+
+\end{document}
